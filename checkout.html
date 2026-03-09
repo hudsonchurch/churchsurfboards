@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Checkout your Church's Surfboards order." />
+  <title>Checkout — Church's Surfboards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <nav class="nav is-scrolled">
+    <ul class="nav__links">
+      <li><a href="./stock.html">Stock</a></li>
+      <li><a href="./quiz.html">Quiz</a></li>
+      <li><a href="./models.html">Models</a></li>
+      <li><a href="./custom.html">Custom</a></li>
+    </ul>
+    <a href="./" class="nav__logo">Church's Surfboards</a>
+    <div class="nav__right">
+      <a href="#" class="nav__cart" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      </a>
+      <button class="nav__hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1 class="t-display-lg page-header__title">Checkout</h1>
+      <p class="t-body-lg">Review your boards and send your order request.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem;">
+    <div class="container" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:2rem;align-items:start;">
+      <div class="panel" style="border:1px solid var(--gray-200);border-radius:10px;padding:1rem 1.1rem;">
+        <h2 class="t-display-md" style="margin-bottom:1rem;">Your Items</h2>
+        <div id="checkout-items"></div>
+        <p id="checkout-empty" class="t-body" style="display:none;">Your cart is empty. <a href="./stock.html" style="text-decoration:underline;">Browse stock boards</a>.</p>
+      </div>
+
+      <div class="panel" style="border:1px solid var(--gray-200);border-radius:10px;padding:1rem 1.1rem;position:sticky;top:6rem;">
+        <h2 class="t-display-md" style="margin-bottom:1rem;">Order Details</h2>
+        <div class="form-group"><label for="co-name">Name *</label><input id="co-name" type="text" required placeholder="Your name"></div>
+        <div class="form-group"><label for="co-email">Email *</label><input id="co-email" type="email" required placeholder="you@email.com"></div>
+        <div class="form-group"><label for="co-phone">Phone</label><input id="co-phone" type="text" placeholder="Optional"></div>
+
+        <div class="form-group">
+          <label>Delivery Method *</label>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:0.4rem;">
+            <label style="display:flex;align-items:center;gap:0.45rem;font-weight:700;cursor:pointer;">
+              <input type="radio" name="co-delivery" value="pickup" checked>
+              Pickup
+            </label>
+            <label style="display:flex;align-items:center;gap:0.45rem;font-weight:700;cursor:pointer;">
+              <input type="radio" name="co-delivery" value="shipping">
+              Shipping
+            </label>
+          </div>
+        </div>
+
+        <div id="shipping-fields" style="display:none;">
+          <div class="form-group"><label for="co-address1">Shipping Address *</label><input id="co-address1" type="text" placeholder="Street address"></div>
+          <div class="form-group"><label for="co-address2">Apt/Suite</label><input id="co-address2" type="text" placeholder="Optional"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;">
+            <div class="form-group"><label for="co-city">City *</label><input id="co-city" type="text"></div>
+            <div class="form-group"><label for="co-state">State *</label><input id="co-state" type="text"></div>
+            <div class="form-group"><label for="co-zip">ZIP *</label><input id="co-zip" type="text"></div>
+          </div>
+        </div>
+
+        <div class="form-group"><label for="co-notes">Notes</label><textarea id="co-notes" rows="4" placeholder="Pickup/shipping preferences, fin preference, etc."></textarea></div>
+
+        <div style="display:flex;justify-content:space-between;margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--gray-200);font-weight:800;">
+          <span>Total</span>
+          <span id="checkout-total">$0</span>
+        </div>
+
+        <button id="checkout-submit" class="btn btn--primary" style="width:100%;justify-content:center;margin-top:1rem;">Send Order Request</button>
+        <p id="checkout-status" style="display:none;font-size:0.78rem;color:#1A8A3A;margin-top:0.6rem;font-weight:700;">Ready to send your order request.</p>
+        <p style="font-size:0.75rem;color:var(--gray-500);margin-top:0.6rem;">Submitting sends your order request directly to Church's Surfboards.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="./js/main.js"></script>
+  <script src="./js/cart.js"></script>
+  <script>
+    (function(){
+      function loadCart(){
+        try { return JSON.parse(sessionStorage.getItem('churchs_cart') || '[]'); }
+        catch(e){ return []; }
+      }
+      function money(n){ return '$' + Number(n || 0).toLocaleString(); }
+
+      const items = loadCart();
+      const itemsEl = document.getElementById('checkout-items');
+      const emptyEl = document.getElementById('checkout-empty');
+      const totalEl = document.getElementById('checkout-total');
+
+      const total = items.reduce((s,i)=>s + (Number(i.price)||0) * (Number(i.qty)||0),0);
+      totalEl.textContent = money(total);
+
+      if (!items.length) {
+        emptyEl.style.display = 'block';
+      } else {
+        itemsEl.innerHTML = items.map(i => `
+          <div style="display:flex;justify-content:space-between;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--gray-200);">
+            <div>
+              <div style="font-weight:800;">${i.name}</div>
+              <div style="font-size:0.85rem;color:var(--gray-500);">${i.dims}</div>
+              <div style="font-size:0.85rem;color:var(--gray-500);">Qty: ${i.qty}</div>
+            </div>
+            <div style="font-weight:800;">${money((Number(i.price)||0) * (Number(i.qty)||0))}</div>
+          </div>
+        `).join('');
+      }
+
+      const shippingFields = document.getElementById('shipping-fields');
+      const deliveryInputs = document.querySelectorAll('input[name="co-delivery"]');
+      const statusEl = document.getElementById('checkout-status');
+      const submitBtn = document.getElementById('checkout-submit');
+
+      function getDeliveryMethod() {
+        const selected = document.querySelector('input[name="co-delivery"]:checked');
+        return selected ? selected.value : 'pickup';
+      }
+
+      function toggleDeliveryFields() {
+        const delivery = getDeliveryMethod();
+        if (shippingFields) shippingFields.style.display = delivery === 'shipping' ? 'block' : 'none';
+      }
+
+      deliveryInputs.forEach(input => input.addEventListener('change', toggleDeliveryFields));
+      toggleDeliveryFields();
+
+      submitBtn.addEventListener('click', async function(){
+        const name = document.getElementById('co-name').value.trim();
+        const email = document.getElementById('co-email').value.trim();
+        const phone = document.getElementById('co-phone').value.trim();
+        const notes = document.getElementById('co-notes').value.trim();
+        const delivery = getDeliveryMethod();
+
+        const address1 = document.getElementById('co-address1')?.value.trim() || '';
+        const address2 = document.getElementById('co-address2')?.value.trim() || '';
+        const city = document.getElementById('co-city')?.value.trim() || '';
+        const state = document.getElementById('co-state')?.value.trim() || '';
+        const zip = document.getElementById('co-zip')?.value.trim() || '';
+
+        if (!name || !email) {
+          alert('Please enter your name and email.');
+          return;
+        }
+        if (!items.length) {
+          alert('Your cart is empty. Add a board first.');
+          return;
+        }
+        if (delivery === 'shipping' && (!address1 || !city || !state || !zip)) {
+          alert('Please fill in shipping address, city, state, and ZIP.');
+          return;
+        }
+
+        const orderLines = items.map(i => `${i.name} (${i.dims}) x${i.qty} — ${money((Number(i.price)||0) * (Number(i.qty)||0))}`);
+
+        const fields = {
+          Name: name,
+          Email: email,
+          Phone: phone || 'N/A',
+          Delivery: delivery === 'shipping' ? 'Shipping' : 'Pickup',
+          'Address line 1': address1 || '-',
+          'Address line 2': address2 || '-',
+          City: city || '-',
+          State: state || '-',
+          ZIP: zip || '-',
+          Order: orderLines.join(' | '),
+          Total: money(total),
+          Notes: notes || 'None'
+        };
+
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.textContent = 'Sending your order request...';
+        }
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.65';
+        submitBtn.textContent = 'Sending...';
+
+        try {
+          const payload = JSON.stringify({
+            formType: 'purchase-request',
+            page: window.location.pathname,
+            fields
+          });
+
+          const trySend = (url) => fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload
+          });
+
+          let resp = await trySend('/api/send-email');
+          if (resp.status === 404) resp = await trySend('/.netlify/functions/send-email');
+
+          if (!resp.ok) {
+            let msg = `Request failed (${resp.status})`;
+            try {
+              const data = await resp.json();
+              if (data?.error) msg = `${data.error} (${resp.status})`;
+            } catch {
+              try { const t = await resp.text(); if (t) msg = `${t.slice(0,120)} (${resp.status})`; } catch {}
+            }
+            if (resp.status === 404) msg = 'Email endpoint not deployed (404). Deploy on Netlify with Functions enabled.';
+            throw new Error(msg);
+          }
+
+          if (statusEl) statusEl.textContent = 'Order request sent. We will contact you soon.';
+          submitBtn.textContent = 'Request Sent';
+          sessionStorage.removeItem('churchs_cart');
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `Could not send request: ${err.message}`;
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          submitBtn.textContent = 'Send Order Request';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

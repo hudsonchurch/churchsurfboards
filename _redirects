@@ -1,0 +1,6 @@
+/stock    /stock.html    200
+/quiz     /quiz.html     200
+/custom   /custom.html   200
+/models   /models.html   200
+/checkout /checkout.html 200
+/api/send-email /.netlify/functions/send-email 200
