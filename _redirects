@@ -3,4 +3,10 @@
 /custom   /custom.html   200
 /models   /models.html   200
 /checkout /checkout.html 200
+/board-fish        /board-fish.html        200
+/board-tarpon      /board-tarpon.html      200
+/board-backpaddler /board-backpaddler.html 200
+/how-much-does-a-custom-surfboard-cost /how-much-does-a-custom-surfboard-cost.html 200
+/how-long-does-a-custom-surfboard-take /how-long-does-a-custom-surfboard-take.html 200
+/how-to-choose-a-surfboard-shaper-in-san-diego /how-to-choose-a-surfboard-shaper-in-san-diego.html 200
 /api/send-email /.netlify/functions/send-email 200
