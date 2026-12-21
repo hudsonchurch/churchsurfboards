@@ -52,10 +52,10 @@ document.addEventListener('DOMContentLoaded', () => {
       form.querySelectorAll('.dim-btn.is-selected').forEach(btn => {
         const group = btn.dataset.group;
         const value = btn.dataset.value;
-        if (group && value) fields[`Builder - ${group}`] = value;
+        if (group && value) fields[`Builder, ${group}`] = value;
       });
       const volume = document.getElementById('volume-value')?.textContent?.trim();
-      if (volume && volume !== '—') fields['Estimated volume'] = volume;
+      if (volume && volume !== '-') fields['Estimated volume'] = volume;
     }
 
     return fields;

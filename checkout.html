@@ -2,23 +2,45 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Checkout your Church's Surfboards order." />
-  <title>Checkout — Church's Surfboards</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete your Church's Surfboards order checkout.">
+  <link rel="canonical" href="https://churchsurfboards.com/checkout">
+  <meta property="og:title" content="Checkout | Church's Surfboards">
+  <meta property="og:description" content="Complete your Church's Surfboards order checkout.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://churchsurfboards.com/checkout">
+  <meta property="og:image" content="https://churchsurfboards.com/media/hero%20image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Checkout | Church's Surfboards">
+  <meta name="twitter:description" content="Complete your Church's Surfboards order checkout.">
+  <meta name="twitter:image" content="https://churchsurfboards.com/media/hero%20image.jpg">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Checkout | Church's Surfboards</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/style.css?v=20261221h" />
 </head>
 <body>
+  <aside class="contact-strip" aria-label="Call, text, or email Hudson">
+    <div class="contact-strip__inner">
+      <span class="contact-strip__kicker">Call, text, or email Hudson</span>
+      <a class="contact-strip__phone" href="tel:+16196307776">(619) 630-7776</a>
+      <span class="contact-strip__sep" aria-hidden="true">·</span>
+      <a href="sms:+16196307776">Text</a>
+      <span class="contact-strip__sep" aria-hidden="true">·</span>
+      <a class="contact-strip__email" href="mailto:churchhud@gmail.com">churchhud@gmail.com</a>
+    </div>
+  </aside>
+
   <nav class="nav is-scrolled">
     <ul class="nav__links">
-      <li><a href="./stock.html">Stock</a></li>
-      <li><a href="./quiz.html">Quiz</a></li>
-      <li><a href="./models.html">Models</a></li>
-      <li><a href="./custom.html">Custom</a></li>
+      <li><a href="/stock">Stock</a></li>
+      <li><a href="/quiz">Quiz</a></li>
+      <li><a href="/models">Models</a></li>
+      <li><a href="/custom">Custom</a></li>
     </ul>
-    <a href="./" class="nav__logo">Church's Surfboards</a>
+    <a href="/" class="nav__logo">Church's Surfboards</a>
     <div class="nav__right">
       <a href="#" class="nav__cart" aria-label="Cart">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
@@ -30,7 +52,7 @@
   <section class="page-header">
     <div class="container">
       <h1 class="t-display-lg page-header__title">Checkout</h1>
-      <p class="t-body-lg">Review your boards and send your order request.</p>
+      <p class="t-body-lg">Review your boards and book your order.</p>
     </div>
   </section>
 
@@ -39,7 +61,7 @@
       <div class="panel" style="border:1px solid var(--gray-200);border-radius:10px;padding:1rem 1.1rem;">
         <h2 class="t-display-md" style="margin-bottom:1rem;">Your Items</h2>
         <div id="checkout-items"></div>
-        <p id="checkout-empty" class="t-body" style="display:none;">Your cart is empty. <a href="./stock.html" style="text-decoration:underline;">Browse stock boards</a>.</p>
+        <p id="checkout-empty" class="t-body" style="display:none;">Your cart is empty. <a href="/stock" style="text-decoration:underline;">Browse stock boards</a>.</p>
       </div>
 
       <div class="panel" style="border:1px solid var(--gray-200);border-radius:10px;padding:1rem 1.1rem;position:sticky;top:6rem;">
@@ -79,13 +101,37 @@
           <span id="checkout-total">$0</span>
         </div>
 
-        <button id="checkout-submit" class="btn btn--primary" style="width:100%;justify-content:center;margin-top:1rem;">Send Order Request</button>
-        <p id="checkout-status" style="display:none;font-size:0.78rem;color:#1A8A3A;margin-top:0.6rem;font-weight:700;">Ready to send your order request.</p>
-        <p style="font-size:0.75rem;color:var(--gray-500);margin-top:0.6rem;">Submitting sends your order request directly to Church's Surfboards.</p>
+        <button id="checkout-submit" class="btn btn--primary" style="width:100%;justify-content:center;margin-top:1rem;">Book Order</button>
+        <p id="checkout-status" style="display:none;font-size:0.78rem;color:#1A8A3A;margin-top:0.6rem;font-weight:700;">Ready to book your order.</p>
+        <p style="font-size:0.75rem;color:var(--gray-500);margin-top:0.6rem;">Submitting books your order directly with Church's Surfboards.</p>
       </div>
     </div>
   </section>
 
+    <section class="contact-callout">
+    <div class="container">
+      <div class="contact-callout__card">
+        <p class="t-small contact-callout__kicker">Talk to the shaper</p>
+        <h2 class="t-display-md">Call, text, or email Hudson.</h2>
+        <p class="t-body-lg">Questions about a stock board or a custom? Reach Hudson directly.</p>
+        <div class="contact-callout__actions">
+          <a class="btn btn--white" href="tel:+16196307776">Call (619) 630-7776</a>
+          <a class="btn btn--outline" href="sms:+16196307776">Text Hudson</a>
+          <a class="btn btn--outline" href="mailto:churchhud@gmail.com">Email Hudson</a>
+        </div>
+        <p class="contact-callout__email"><a href="mailto:churchhud@gmail.com">churchhud@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+    <footer class="footer"><div class="container"><div class="footer__inner footer__inner--contact">
+      <div class="footer__contact">
+        <p class="footer__contact-label">Call, text, or email Hudson</p>
+        <a href="tel:+16196307776">(619) 630-7776</a>
+        <a href="mailto:churchhud@gmail.com">churchhud@gmail.com</a>
+      </div>
+        <p class="footer__copy">&copy; 2026 Church's Surfboards. Shaped by hand.</p>
+      </div></div></footer>
   <script src="./js/main.js"></script>
   <script src="./js/cart.js"></script>
   <script>
@@ -163,7 +209,7 @@
           return;
         }
 
-        const orderLines = items.map(i => `${i.name} (${i.dims}) x${i.qty} — ${money((Number(i.price)||0) * (Number(i.qty)||0))}`);
+        const orderLines = items.map(i => `${i.name} (${i.dims}) x${i.qty}, ${money((Number(i.price)||0) * (Number(i.qty)||0))}`);
 
         const fields = {
           Name: name,
@@ -182,7 +228,7 @@
 
         if (statusEl) {
           statusEl.style.display = 'block';
-          statusEl.textContent = 'Sending your order request...';
+          statusEl.textContent = 'Booking your order...';
         }
         submitBtn.disabled = true;
         submitBtn.style.opacity = '0.65';
@@ -216,17 +262,22 @@
             throw new Error(msg);
           }
 
-          if (statusEl) statusEl.textContent = 'Order request sent. We will contact you soon.';
-          submitBtn.textContent = 'Request Sent';
+          if (statusEl) statusEl.textContent = 'Order booked. We will contact you soon.';
+          submitBtn.textContent = 'Booked';
           sessionStorage.removeItem('churchs_cart');
         } catch (err) {
-          if (statusEl) statusEl.textContent = `Could not send request: ${err.message}`;
+          if (statusEl) statusEl.textContent = `Could not book order: ${err.message}`;
           submitBtn.disabled = false;
           submitBtn.style.opacity = '1';
-          submitBtn.textContent = 'Send Order Request';
+          submitBtn.textContent = 'Book Order';
         }
       });
     })();
   </script>
+  <nav class="contact-dock" aria-label="Contact Hudson">
+    <a class="contact-dock__call" href="tel:+16196307776">Call</a>
+    <a href="sms:+16196307776">Text</a>
+    <a href="mailto:churchhud@gmail.com">Email</a>
+  </nav>
 </body>
 </html>
