@@ -6,10 +6,11 @@ document.addEventListener('DOMContentLoaded', () => {
     backpaddler: {
       name: 'The Backpaddler 2000',
       type: 'Mid-Length · Twin Pin · Channel Bottom',
-      tagline: 'Paddle power meets hold. Gets you into everything — and keeps you there.',
+      tagline: 'Paddle power meets hold. Gets you into everything, and keeps you there.',
       dims: '6\'6" × 21" × 2.75" · 42L',
       price: '$1,050',
       description: 'The Backpaddler 2000 is built for surfers who are tired of missing waves. The mid-length outline gives you serious paddle power, the twin fins keep it loose and skatey through turns, and the channel bottom locks in when the face steepens. Pin tail holds its line on bigger days without sacrificing glide on small ones.',
+      image: './media/Retro%20surfboard.png',
       stock: true
     },
     tarpon: {
@@ -19,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dims: '6\'4" × 20.5" × 2.625" · 38L',
       price: '$950',
       description: 'The Tarpon is your do-everything mid-length. The thruster setup gives you control and drive off the bottom, while the squash tail releases clean through cutbacks. Wide enough to paddle well, refined enough to surf hard. The board for surfers who want one shape that handles whatever the ocean throws at them.',
+      image: './media/Gemini_Generated_Image_qdon4qqdon4qqdon%20(1).png',
       stock: true
     },
     fish: {
@@ -27,16 +29,18 @@ document.addEventListener('DOMContentLoaded', () => {
       tagline: 'Speed, glide, and that feeling you forgot surfing could give you.',
       dims: '5\'8" × 21" × 2.5" · 34L',
       price: '$900',
-      description: 'Short, wide, fast. Pure fun — designed for waist-to-head-high surf where you want to fly across open faces and snap off the lip without thinking about it. Twin keel fins generate effortless speed, and the swallowtail keeps it lively. You\'ll catch more waves than anyone in the lineup.',
+      description: 'Short, wide, fast. Pure fun, designed for waist-to-head-high surf where you want to fly across open faces and snap off the lip without thinking about it. Twin keel fins generate effortless speed, and the swallowtail keeps it lively. You\'ll catch more waves than anyone in the lineup.',
+      image: './media/Retro%20surfboard.png',
       stock: true
     },
     custom: {
       name: 'A Custom Church\'s',
       type: 'Shaped for You',
-      tagline: 'When none of the above fits — we build exactly what does.',
+      tagline: 'When none of the above fits, we build exactly what does.',
       dims: 'Your dimensions',
       price: 'Starting at $800',
-      description: 'Your waves. Your body. Your style. A custom Church\'s board starts with a conversation about how you surf and what you want to feel. We\'ll dial in the shape, volume, and fins together — and you\'ll get a board that\'s yours from the first paddle.',
+      description: 'Your waves. Your body. Your style. A custom Church\'s board starts with a conversation about how you surf and what you want to feel. We\'ll dial in the shape, volume, and fins together, and you\'ll get a board that\'s yours from the first paddle.',
+      image: './media/Retro%20surfboard.png',
       stock: false
     }
   };
@@ -94,6 +98,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('result-copy').textContent = copy;
     document.getElementById('result-dims').textContent = board.dims;
     document.getElementById('result-price').textContent = board.price;
+    const resultImage = document.getElementById('result-image');
+    if (resultImage && board.image) resultImage.src = board.image;
 
     const sBtn = document.getElementById('result-stock-btn');
     const cBtn = document.getElementById('result-custom-btn');

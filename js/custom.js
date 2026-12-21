@@ -1,5 +1,40 @@
 document.addEventListener('DOMContentLoaded', () => {
   const builder = document.getElementById('dim-builder');
+  const advancedWrap = document.getElementById('advanced-builder-wrap');
+  const showAdvancedBtn = document.getElementById('show-advanced-btn');
+
+  if (showAdvancedBtn && advancedWrap) {
+    const modeTitle = document.getElementById('custom-mode-title');
+    const modeText = document.getElementById('custom-mode-text');
+
+    const setMode = (isAdvanced, shouldScroll = false) => {
+      advancedWrap.classList.toggle('is-hidden', !isAdvanced);
+      advancedWrap.setAttribute('aria-hidden', isAdvanced ? 'false' : 'true');
+      showAdvancedBtn.textContent = isAdvanced ? 'Hide Advanced Toggle' : 'Open Advanced Toggle';
+
+      if (modeTitle) modeTitle.textContent = isAdvanced ? 'Advanced options are open' : 'Keep it simple by default';
+      if (modeText) modeText.textContent = isAdvanced
+        ? 'The full shaping controls are open now. Hide them any time if you want to go back to the simple form.'
+        : 'Just fill out the basic board info and your notes below. If you want to spec every detail, open the advanced toggle.';
+
+      if (shouldScroll) {
+        if (isAdvanced) {
+          advancedWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          showAdvancedBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    };
+
+    let isAdvanced = false;
+    setMode(isAdvanced, false);
+
+    showAdvancedBtn.addEventListener('click', () => {
+      isAdvanced = !isAdvanced;
+      setMode(isAdvanced, true);
+    });
+  }
+
   if (!builder) return;
 
   const state = {};
@@ -17,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const el = document.getElementById('volume-value');
     if (!el) return;
     const v = calcVolume();
-    el.textContent = v ? v + 'L' : '—';
+    el.textContent = v ? v + 'L' : '-';
     el.closest('.volume-display').style.opacity = v ? '1' : '0.4';
   }
 

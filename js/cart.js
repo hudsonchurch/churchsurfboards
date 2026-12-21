@@ -1,13 +1,12 @@
 /* ============================================
-   CHURCH'S SURFBOARDS — Cart System
-   Add to cart, drawer, quantity, persistence
+   CHURCH'S SURFBOARDS, Cart + Stripe Checkout
    ============================================ */
 (function() {
   'use strict';
 
-  // --- Cart State ---
   let cart = [];
   let drawerOpen = false;
+  let checkoutSelection = { mode: 'cart', items: [] };
 
   function loadCart() {
     try { cart = JSON.parse(sessionStorage.getItem('churchs_cart') || '[]'); } catch(e) { cart = []; }
@@ -27,7 +26,7 @@
     saveCart();
     updateUI();
     openDrawer();
-    showAddedFeedback(item.name);
+    showToast(`${item.name} added to cart`);
   }
 
   function removeItem(id) {
@@ -40,7 +39,10 @@
     const item = cart.find(c => c.id === id);
     if (!item) return;
     item.qty += delta;
-    if (item.qty <= 0) { removeItem(id); return; }
+    if (item.qty <= 0) {
+      removeItem(id);
+      return;
+    }
     saveCart();
     updateUI();
   }
@@ -53,7 +55,20 @@
     return cart.reduce((sum, item) => sum + item.qty, 0);
   }
 
-  // --- UI Updates ---
+  function formatMoney(amount) {
+    return '$' + Number(amount || 0).toLocaleString();
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('cart-toast');
+    if (!toast) return;
+    const text = toast.querySelector('.cart-toast__text');
+    if (text) text.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => toast.classList.remove('is-visible'), 2800);
+  }
+
   function updateUI() {
     updateBadges();
     renderDrawer();
@@ -67,21 +82,12 @@
     });
   }
 
-  function showAddedFeedback(name) {
-    const toast = document.getElementById('cart-toast');
-    if (!toast) return;
-    toast.querySelector('.cart-toast__text').textContent = `${name} added to cart`;
-    toast.classList.add('is-visible');
-    setTimeout(() => toast.classList.remove('is-visible'), 2500);
-  }
-
-  // --- Drawer ---
   function openDrawer() {
     drawerOpen = true;
     const drawer = document.getElementById('cart-drawer');
     const overlay = document.getElementById('cart-overlay');
-    if (drawer) { drawer.classList.add('is-open'); }
-    if (overlay) { overlay.classList.add('is-open'); }
+    if (drawer) drawer.classList.add('is-open');
+    if (overlay) overlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';
     renderDrawer();
   }
@@ -92,7 +98,97 @@
     const overlay = document.getElementById('cart-overlay');
     if (drawer) drawer.classList.remove('is-open');
     if (overlay) overlay.classList.remove('is-open');
+    if (!document.getElementById('checkout-modal')?.hidden) return;
     document.body.style.overflow = '';
+  }
+
+  function openCheckoutModal(selection) {
+    checkoutSelection = selection;
+    const modal = document.getElementById('checkout-modal');
+    if (!modal) return;
+    const title = modal.querySelector('[data-checkout-title]');
+    const dims = modal.querySelector('[data-checkout-dims]');
+    const total = modal.querySelector('[data-checkout-total]');
+    const status = modal.querySelector('[data-checkout-status]');
+    const deliveryOptions = modal.querySelectorAll('[data-delivery-option]');
+
+    const items = selection.items || [];
+    const first = items[0] || {};
+    const count = items.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+    const amount = items.reduce((sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 1), 0);
+
+    if (title) title.textContent = selection.mode === 'single' ? first.name : `${count} board${count === 1 ? '' : 's'}`;
+    if (dims) dims.textContent = selection.mode === 'single'
+      ? `${first.dims || 'Stock board'} • ${formatMoney(first.price)}`
+      : `${count} item${count === 1 ? '' : 's'} • ${formatMoney(amount)}`;
+    if (total) total.textContent = formatMoney(amount);
+    if (status) status.textContent = 'Choose pickup or shipping, then continue to secure Stripe checkout.';
+
+    deliveryOptions.forEach(option => option.classList.toggle('is-active', option.dataset.deliveryOption === 'pickup'));
+    modal.querySelector('input[name="delivery-method"][value="pickup"]').checked = true;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCheckoutModal() {
+    const modal = document.getElementById('checkout-modal');
+    if (!modal) return;
+    modal.hidden = true;
+    const status = modal.querySelector('[data-checkout-status]');
+    const button = modal.querySelector('[data-checkout-submit]');
+    if (status) status.textContent = 'Choose pickup or shipping, then continue to secure Stripe checkout.';
+    if (button) {
+      button.disabled = false;
+      button.textContent = 'Continue to Stripe';
+      button.style.opacity = '1';
+    }
+    if (!drawerOpen) document.body.style.overflow = '';
+  }
+
+  async function startStripeCheckout() {
+    const modal = document.getElementById('checkout-modal');
+    if (!modal) return;
+    const status = modal.querySelector('[data-checkout-status]');
+    const button = modal.querySelector('[data-checkout-submit]');
+    const delivery = modal.querySelector('input[name="delivery-method"]:checked')?.value || 'pickup';
+
+    if (!checkoutSelection.items?.length) {
+      if (status) status.textContent = 'No boards selected for checkout.';
+      return;
+    }
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Redirecting...';
+      button.style.opacity = '0.7';
+    }
+    if (status) status.textContent = delivery === 'shipping'
+      ? 'Preparing shipping checkout...'
+      : 'Preparing pickup checkout...';
+
+    try {
+      const resp = await fetch('/api/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: checkoutSelection.items,
+          deliveryMethod: delivery,
+          siteUrl: window.location.origin
+        })
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data?.url) {
+        throw new Error(data?.error || 'Could not start Stripe checkout.');
+      }
+      window.location.href = data.url;
+    } catch (err) {
+      if (status) status.textContent = err.message || 'Could not start Stripe checkout.';
+      if (button) {
+        button.disabled = false;
+        button.textContent = 'Continue to Stripe';
+        button.style.opacity = '1';
+      }
+    }
   }
 
   function renderDrawer() {
@@ -120,7 +216,7 @@
         <div class="cart-item__info">
           <p class="cart-item__name">${item.name}</p>
           <p class="cart-item__dims">${item.dims}</p>
-          <p class="cart-item__price">$${item.price.toLocaleString()}</p>
+          <p class="cart-item__price">${formatMoney(item.price)}</p>
         </div>
         <div class="cart-item__actions">
           <div class="cart-item__qty">
@@ -133,14 +229,41 @@
       </div>
     `).join('');
 
-    if (totalEl) totalEl.textContent = '$' + getTotal().toLocaleString();
+    if (totalEl) totalEl.textContent = formatMoney(getTotal());
   }
 
-  // --- Init ---
-  function init() {
-    loadCart();
+  function getBoardDataFromCard(trigger) {
+    const card = trigger.closest('[data-board-id]');
+    if (!card) return null;
+    return {
+      id: card.dataset.boardId,
+      name: card.dataset.boardName,
+      dims: card.dataset.boardDims,
+      price: parseInt(card.dataset.boardPrice, 10),
+      qty: 1
+    };
+  }
 
-    // Inject cart drawer HTML if not present
+  function handleCheckoutParams() {
+    const params = new URLSearchParams(window.location.search);
+    const state = params.get('checkout');
+    if (!state) return;
+
+    if (state === 'success') {
+      cart = [];
+      saveCart();
+      updateUI();
+      showToast('Stripe checkout complete. We will follow up shortly.');
+    } else if (state === 'cancelled') {
+      showToast('Checkout canceled. Your boards are still here.');
+    }
+
+    params.delete('checkout');
+    const clean = `${window.location.pathname}${params.toString() ? '?' + params.toString() : ''}${window.location.hash || ''}`;
+    window.history.replaceState({}, '', clean);
+  }
+
+  function initMarkup() {
     if (!document.getElementById('cart-drawer')) {
       const drawerHTML = `
         <div id="cart-overlay" class="cart-overlay"></div>
@@ -162,10 +285,48 @@
               <span id="cart-total">$0</span>
             </div>
             <button class="btn btn--primary cart-checkout-btn" style="width:100%;justify-content:center;margin-top:0.75rem;">
-              Checkout
+              Checkout with Stripe
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </button>
-            <p style="text-align:center;font-size:0.75rem;color:var(--gray-400);margin-top:0.75rem;font-weight:600;">Shipping calculated at checkout</p>
+            <p style="text-align:center;font-size:0.75rem;color:var(--gray-400);margin-top:0.75rem;font-weight:600;">Choose pickup or shipping in checkout</p>
+          </div>
+        </div>
+        <div id="checkout-modal" class="checkout-modal" hidden>
+          <div class="checkout-modal__panel">
+            <div class="checkout-modal__header">
+              <div>
+                <div class="checkout-modal__title">Stripe checkout</div>
+                <div class="checkout-modal__meta">Fast, secure payment for stock boards and model orders.</div>
+              </div>
+              <button type="button" class="checkout-modal__close" aria-label="Close checkout" data-checkout-close>×</button>
+            </div>
+            <div class="checkout-modal__summary">
+              <span class="checkout-modal__label">Board selection</span>
+              <div data-checkout-title style="font-family:var(--font-display);font-size:1.4rem;font-weight:900;color:var(--black);"></div>
+              <div data-checkout-dims class="checkout-modal__meta" style="margin-top:0.35rem;"></div>
+              <div style="display:flex;justify-content:space-between;gap:1rem;align-items:center;margin-top:0.85rem;">
+                <span class="checkout-modal__label" style="margin:0;">Subtotal</span>
+                <strong data-checkout-total style="font-family:var(--font-display);font-size:1.35rem;color:var(--black);"></strong>
+              </div>
+            </div>
+            <span class="checkout-modal__label">Delivery method</span>
+            <div class="checkout-modal__option-grid">
+              <label class="checkout-modal__option is-active" data-delivery-option="pickup">
+                <input type="radio" name="delivery-method" value="pickup" checked hidden>
+                <div class="checkout-modal__option-title">Pickup</div>
+                <div class="checkout-modal__option-copy">No shipping charge. We’ll coordinate pickup after payment.</div>
+              </label>
+              <label class="checkout-modal__option" data-delivery-option="shipping">
+                <input type="radio" name="delivery-method" value="shipping" hidden>
+                <div class="checkout-modal__option-title">Shipping</div>
+                <div class="checkout-modal__option-copy">Shipping is added in Stripe checkout. U.S. address required.</div>
+              </label>
+            </div>
+            <div data-checkout-status class="checkout-modal__status">Choose pickup or shipping, then continue to secure Stripe checkout.</div>
+            <div class="checkout-modal__actions">
+              <button type="button" class="btn btn--outline" data-checkout-close>Cancel</button>
+              <button type="button" class="btn btn--primary" data-checkout-submit>Continue to Stripe</button>
+            </div>
           </div>
         </div>
         <div id="cart-toast" class="cart-toast">
@@ -176,7 +337,6 @@
       document.body.insertAdjacentHTML('beforeend', drawerHTML);
     }
 
-    // Inject badges into nav cart icons
     document.querySelectorAll('.nav__cart').forEach(cartLink => {
       if (!cartLink.querySelector('.cart-badge')) {
         const badge = document.createElement('span');
@@ -185,23 +345,20 @@
         cartLink.appendChild(badge);
       }
     });
+  }
 
-    updateUI();
-
-    // --- Event Listeners ---
-
-    // Cart icon opens drawer
+  function initEvents() {
     document.querySelectorAll('.nav__cart').forEach(el => {
       el.addEventListener('click', e => { e.preventDefault(); openDrawer(); });
     });
 
-    // Close drawer
     document.addEventListener('click', e => {
       if (e.target.id === 'cart-close' || e.target.closest('#cart-close')) closeDrawer();
       if (e.target.id === 'cart-overlay') closeDrawer();
+      if (e.target.id === 'checkout-modal') closeCheckoutModal();
+      if (e.target.closest('[data-checkout-close]')) closeCheckoutModal();
     });
 
-    // Drawer item actions (qty, remove)
     document.addEventListener('click', e => {
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
@@ -212,31 +369,57 @@
       if (action === 'remove') removeItem(id);
     });
 
-    // Add to cart buttons on stock page
     document.querySelectorAll('[data-add-to-cart]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const card = btn.closest('.board-card');
-        if (!card) return;
-        addItem({
-          id: card.dataset.boardId,
-          name: card.dataset.boardName,
-          dims: card.dataset.boardDims,
-          price: parseInt(card.dataset.boardPrice)
-        });
+        const item = getBoardDataFromCard(btn);
+        if (!item) return;
+        addItem(item);
       });
     });
 
-    // Checkout button
+    document.querySelectorAll('[data-buy-now]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = getBoardDataFromCard(btn);
+        if (!item) return;
+        openCheckoutModal({ mode: 'single', items: [item] });
+      });
+    });
+
     document.addEventListener('click', e => {
       if (e.target.closest('.cart-checkout-btn')) {
-        window.location.href = './checkout.html';
+        if (!cart.length) return;
+        openCheckoutModal({ mode: 'cart', items: cart.map(item => ({ ...item })) });
       }
     });
 
-    // Escape key closes drawer
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && drawerOpen) closeDrawer();
+    document.querySelectorAll('[data-delivery-option]').forEach(option => {
+      option.addEventListener('click', () => {
+        document.querySelectorAll('[data-delivery-option]').forEach(el => el.classList.remove('is-active'));
+        option.classList.add('is-active');
+        const input = option.querySelector('input[name="delivery-method"]');
+        if (input) input.checked = true;
+      });
     });
+
+    document.querySelector('[data-checkout-submit]')?.addEventListener('click', startStripeCheckout);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('checkout-modal')?.hidden) {
+          closeCheckoutModal();
+          return;
+        }
+        if (drawerOpen) closeDrawer();
+      }
+    });
+  }
+
+  function init() {
+    loadCart();
+    initMarkup();
+    updateUI();
+    initEvents();
+    handleCheckoutParams();
   }
 
   if (document.readyState === 'loading') {

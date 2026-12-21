@@ -3,26 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Order a custom Church's surfboard. Shaped by hand for your waves.">
-  <title>Custom Order — Church's Surfboards</title>
+  <meta name="description" content="Order a custom surfboard from Church's Surfboards. Share your waves, goals, and dimensions to get a hand-shaped board built for you.">
+  <link rel="canonical" href="https://churchsurfboards.com/custom">
+  <meta property="og:title" content="Custom Surfboards | Church's Surfboards">
+  <meta property="og:description" content="Order a custom surfboard from Church's Surfboards. Share your waves, goals, and dimensions to get a hand-shaped board built for you.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://churchsurfboards.com/custom">
+  <meta property="og:image" content="https://churchsurfboards.com/media/hero%20image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Custom Surfboards | Church's Surfboards">
+  <meta name="twitter:description" content="Order a custom surfboard from Church's Surfboards. Share your waves, goals, and dimensions to get a hand-shaped board built for you.">
+  <meta name="twitter:image" content="https://churchsurfboards.com/media/hero%20image.jpg">
+  <title>Custom Surfboards | Church's Surfboards</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/style.css?v=20261221h">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🏄</text></svg>">
 </head>
 <body>
+  <aside class="contact-strip" aria-label="Call, text, or email Hudson">
+    <div class="contact-strip__inner">
+      <span class="contact-strip__kicker">Call, text, or email Hudson</span>
+      <a class="contact-strip__phone" href="tel:+16196307776">(619) 630-7776</a>
+      <span class="contact-strip__sep" aria-hidden="true">·</span>
+      <a href="sms:+16196307776">Text</a>
+      <span class="contact-strip__sep" aria-hidden="true">·</span>
+      <a class="contact-strip__email" href="mailto:churchhud@gmail.com">churchhud@gmail.com</a>
+    </div>
+  </aside>
+
   <nav class="nav is-scrolled">
-    <ul class="nav__links"><li><a href="./stock.html">Stock</a></li><li><a href="./quiz.html">Quiz</a></li><li><a href="./models.html">Models</a></li><li><a href="./custom.html" class="active">Custom</a></li></ul>
-    <a href="./" class="nav__logo">Church's Surfboards</a>
+    <ul class="nav__links"><li><a href="/stock">Stock</a></li><li><a href="/quiz">Quiz</a></li><li><a href="/models">Models</a></li><li><a href="/custom" class="active">Custom</a></li></ul>
+    <a href="/" class="nav__logo">Church's Surfboards</a>
     <div class="nav__right"><a href="#" class="nav__cart" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a><button class="nav__hamburger" aria-label="Menu"><span></span><span></span><span></span></button></div>
   </nav>
-  <div class="nav__mobile-menu"><a href="./">Home</a><a href="./stock.html">Stock</a><a href="./quiz.html">Quiz</a><a href="./models.html">Models</a><a href="./custom.html">Custom</a></div>
+  <div class="nav__mobile-menu"><a href="/">Home</a><a href="/stock">Stock</a><a href="/quiz">Quiz</a><a href="/models">Models</a><a href="/custom">Custom</a>    <a href="tel:+16196307776">Call (619) 630-7776</a>
+    <a href="sms:+16196307776">Text Hudson</a>
+    <a href="mailto:churchhud@gmail.com">Email Hudson</a>
+  </div>
 
   <section class="page-header">
     <div class="container">
       <h1 class="t-display-lg page-header__title reveal">Build Your Board.</h1>
-      <p class="t-body-lg reveal reveal-delay-1" style="max-width:600px;">Every Church's board is shaped by hand. Not by a machine, not by an algorithm — by a person who surfs the same waves you do.</p>
+      <p class="t-body-lg reveal reveal-delay-1" style="max-width:600px;">Every Church's board is shaped by hand. Not by a machine, not by an algorithm, by a person who surfs the same waves you do.</p>
       <p class="t-body reveal reveal-delay-2" style="max-width:600px;margin-top:1rem;">Spec it out below, or just tell me how you surf. Hit the <strong style="color:var(--amber);">ⓘ</strong> buttons to learn what each option means.</p>
     </div>
   </section>
@@ -34,7 +58,8 @@
         <!-- LEFT: Builder -->
         <div class="reveal">
           <form id="custom-form" data-form-handler>
-            <div id="dim-builder" class="dim-builder">
+            <div id="advanced-builder-wrap" class="custom-advanced-wrap is-hidden" aria-hidden="true">
+              <div id="dim-builder" class="dim-builder">
 
               <!-- MODEL -->
               <div class="dim-group">
@@ -102,7 +127,7 @@
               <!-- VOLUME -->
               <div class="dim-group" style="border-bottom:none;">
                 <div class="dim-group__header"><span class="dim-group__label">Estimated Volume</span></div>
-                <div class="volume-display" style="opacity:0.4;"><span class="volume-display__label">Vol</span><span id="volume-value">—</span></div>
+                <div class="volume-display" style="opacity:0.4;"><span class="volume-display__label">Vol</span><span id="volume-value">-</span></div>
               </div>
 
               <!-- TAIL -->
@@ -110,16 +135,16 @@
                 <div class="dim-group__header"><span class="dim-group__label">Tail Shape</span><button type="button" class="info-btn" aria-label="What is tail shape?">i</button></div>
                 <div class="info-panel">
                   <p class="info-panel__title">Tail Shape</p>
-                  <p class="info-panel__text">The tail is where your surfboard talks to the wave. Different shapes release energy differently — some hold in, some break free, some do both.</p>
+                  <p class="info-panel__text">The tail is where your surfboard talks to the wave. Different shapes release energy differently, some hold in, some break free, some do both.</p>
                   <div class="info-panel__options">
                     <div class="info-panel__option"><p class="info-panel__option-name">Squash</p><p class="info-panel__option-desc">The all-rounder. Wide enough for drive and speed, with enough curve to release in tight spots. If you don't know what to pick, pick this.</p></div>
-                    <div class="info-panel__option"><p class="info-panel__option-name">Round</p><p class="info-panel__option-desc">Smooth and connected. Holds into the face more than it releases — long, carving turns with flow. Best in better waves with wall.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Round</p><p class="info-panel__option-desc">Smooth and connected. Holds into the face more than it releases, long, carving turns with flow. Best in better waves with wall.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Round Pin</p><p class="info-panel__option-desc">The sweet spot between control and flow. Loves powerful, open-face surf where you want to hold speed in the pocket.</p></div>
-                    <div class="info-panel__option"><p class="info-panel__option-name">Pin</p><p class="info-panel__option-desc">Built for power. Digs in and holds through serious speed — bigger waves, heavier surf. Made for threading barrels and clean lines.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Pin</p><p class="info-panel__option-desc">Built for power. Digs in and holds through serious speed, bigger waves, heavier surf. Made for threading barrels and clean lines.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Swallow</p><p class="info-panel__option-desc">Two mini pins. Releases and slides when you need it, while still generating drive. Loose, lively, surfs bigger than it looks. A twin fin's best friend.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Diamond</p><p class="info-panel__option-desc">Middle ground between swallow and squash. A little more tail area without the hard edge. Balanced and versatile.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Bat</p><p class="info-panel__option-desc">Wider than a swallow with a dramatic concave cutout. Generates lots of lift and speed in weak, slow waves.</p></div>
-                    <div class="info-panel__option"><p class="info-panel__option-name">Square</p><p class="info-panel__option-desc">Blocky and responsive. Lots of tail surface area = drive and quick pivot. Works well on shorter, wider shapes — retro fish vibes.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Square</p><p class="info-panel__option-desc">Blocky and responsive. Lots of tail surface area = drive and quick pivot. Works well on shorter, wider shapes, retro fish vibes.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Wing</p><p class="info-panel__option-desc">Cutouts on the rail ahead of the tail that tighten your turning radius. Often combined with other tail shapes.</p></div>
                   </div>
                 </div>
@@ -144,13 +169,13 @@
                   <p class="info-panel__text">Fins are your steering, your drive, your connection to the wave. The number and type changes everything.</p>
                   <div class="info-panel__options">
                     <div class="info-panel__option"><p class="info-panel__option-name">Single</p><p class="info-panel__option-desc">One fin. Clean, flowing. Designed to draw long arcing lines. You steer with your whole body. Best on longboards and mid-lengths.</p></div>
-                    <div class="info-panel__option"><p class="info-panel__option-name">Twin</p><p class="info-panel__option-desc">Two fins, no center. Loose, drifty, and fast. Skates across the water — great for speed in gutless surf and big open turns.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Twin</p><p class="info-panel__option-desc">Two fins, no center. Loose, drifty, and fast. Skates across the water, great for speed in gutless surf and big open turns.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Twin Keels</p><p class="info-panel__option-desc">Two big, wide-based fins. More drive and hold than standard twins. The engine of a retro fish. Makes small surf feel alive.</p></div>
-                    <div class="info-panel__option"><p class="info-panel__option-name">Thruster</p><p class="info-panel__option-desc">The standard. Three fins — balanced, predictable, works in any condition. A safe choice that won't surprise you.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Thruster</p><p class="info-panel__option-desc">The standard. Three fins, balanced, predictable, works in any condition. A safe choice that won't surprise you.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Quad</p><p class="info-panel__option-desc">Four fins, no center. Speed and looseness of a twin with more hold. Excels in hollow, fast surf at full throttle.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">2+1</p><p class="info-panel__option-desc">Big center fin + two small sides. Dial the feeling from "almost single fin" to "almost thruster" by swapping the center fin size.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">5-Fin (Convertible)</p><p class="info-panel__option-desc">Five boxes, use some. Ride as twin, thruster, or quad depending on the day. Maximum flexibility.</p></div>
-                    <div class="info-panel__option"><p class="info-panel__option-name">Bonzer</p><p class="info-panel__option-desc">Fins and concave channels work together — fast, driving, and connected in a way that's hard to explain until you've felt it.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Bonzer</p><p class="info-panel__option-desc">Fins and concave channels work together, fast, driving, and connected in a way that's hard to explain until you've felt it.</p></div>
                   </div>
                 </div>
                 <div class="dim-group__options">
@@ -174,7 +199,7 @@
                   <div class="info-panel__options">
                     <div class="info-panel__option"><p class="info-panel__option-name">FCS II</p><p class="info-panel__option-desc">Tool-free tab and slot. Fins click in and out in seconds. Huge range available.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Futures</p><p class="info-panel__option-desc">Single screw, one-piece base. Many say Futures flex more naturally and feel more connected.</p></div>
-                    <div class="info-panel__option"><p class="info-panel__option-name">Glass-Ons</p><p class="info-panel__option-desc">Fins glassed directly in — permanent. No box, no hardware. Board and fins become one. Purists love them.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Glass-Ons</p><p class="info-panel__option-desc">Fins glassed directly in, permanent. No box, no hardware. Board and fins become one. Purists love them.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">US Box</p><p class="info-panel__option-desc">Standard for single fin and 2+1 center fins. Slide the fin forward or back to change the feel.</p></div>
                   </div>
                 </div>
@@ -217,14 +242,14 @@
                 <div class="dim-group__header"><span class="dim-group__label">Bottom Contour</span><button type="button" class="info-btn" aria-label="What is bottom contour?">i</button></div>
                 <div class="info-panel">
                   <p class="info-panel__title">Bottom Contour</p>
-                  <p class="info-panel__text">Controls how water flows under your board — and water flow = speed, lift, and control.</p>
+                  <p class="info-panel__text">Controls how water flows under your board, and water flow = speed, lift, and control.</p>
                   <div class="info-panel__options">
-                    <div class="info-panel__option"><p class="info-panel__option-name">Flat</p><p class="info-panel__option-desc">Simple and fast. Stable, predictable, great for smaller waves. No drama — just go.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Flat</p><p class="info-panel__option-desc">Simple and fast. Stable, predictable, great for smaller waves. No drama, just go.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Single Concave</p><p class="info-panel__option-desc">Lifts water up and focuses it out the tail, creating drive and speed. Makes a board feel alive. Works in almost any surf.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Double Concave</p><p class="info-panel__option-desc">Two parallel concaves. Splits water flow to each fin, creating lift and acceleration. More maneuverable than single.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Single → Double</p><p class="info-panel__option-desc">Single concave in front (speed), transitions to double in back (drive). The most common modern combo. Does everything well.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Vee</p><p class="info-panel__option-desc">A slight ridge down the center pushes water to the rails. Makes the board pivot easily rail to rail. Looser turning.</p></div>
-                    <div class="info-panel__option"><p class="info-panel__option-name">Channel Bottom</p><p class="info-panel__option-desc">Multiple carved grooves. Each channel grips the water and creates directional speed — like fins on the bottom. Fast and driving.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Channel Bottom</p><p class="info-panel__option-desc">Multiple carved grooves. Each channel grips the water and creates directional speed, like fins on the bottom. Fast and driving.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Hull / Belly</p><p class="info-panel__option-desc">Rounded, convex bottom. Creates a smooth, gliding, connected feeling. Classic on old-style single fins.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Spiral Vee</p><p class="info-panel__option-desc">Complex curved vee through the tail. If your shaper recommends this, trust them.</p></div>
                   </div>
@@ -247,9 +272,9 @@
                 <div class="dim-group__header"><span class="dim-group__label">Rails</span><button type="button" class="info-btn" aria-label="What are rails?">i</button></div>
                 <div class="info-panel">
                   <p class="info-panel__title">Rails</p>
-                  <p class="info-panel__text">The edges of the board — the part that cuts into the wave. They determine grip, release, how the board enters turns, and how it handles power.</p>
+                  <p class="info-panel__text">The edges of the board, the part that cuts into the wave. They determine grip, release, how the board enters turns, and how it handles power.</p>
                   <div class="info-panel__options">
-                    <div class="info-panel__option"><p class="info-panel__option-name">Boxy / Full</p><p class="info-panel__option-desc">Thick, rounded. Very buoyant and forgiving — great for catching waves early. Found on longboards and fun shapes.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Boxy / Full</p><p class="info-panel__option-desc">Thick, rounded. Very buoyant and forgiving, great for catching waves early. Found on longboards and fun shapes.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Soft / Rolled</p><p class="info-panel__option-desc">Round and forgiving. Smooth and predictable. Works well for a mellow, flowy feel.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Medium</p><p class="info-panel__option-desc">The all-rounder. Most everyday boards live here.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Pinched</p><p class="info-panel__option-desc">Tapers to a narrow edge. Bites into the wave precisely, releases quickly. Best for experienced surfers.</p></div>
@@ -304,9 +329,9 @@
                   </div>
                 </div>
                 <div class="dim-group__options">
-                  <button type="button" class="dim-btn" data-group="glass" data-value="light">Light — Performance</button>
-                  <button type="button" class="dim-btn" data-group="glass" data-value="standard">Standard — All-Round</button>
-                  <button type="button" class="dim-btn" data-group="glass" data-value="heavy">Heavy — Durability</button>
+                  <button type="button" class="dim-btn" data-group="glass" data-value="light">Light, Performance</button>
+                  <button type="button" class="dim-btn" data-group="glass" data-value="standard">Standard, All-Round</button>
+                  <button type="button" class="dim-btn" data-group="glass" data-value="heavy">Heavy, Durability</button>
                   <button type="button" class="dim-btn" data-group="glass" data-value="shaper">Shaper's Call</button>
                 </div>
               </div>
@@ -321,7 +346,7 @@
                     <div class="info-panel__option"><p class="info-panel__option-name">Standard Basswood</p><p class="info-panel__option-desc">Light, consistent, reliable. Most boards are built with this.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Cedar</p><p class="info-panel__option-desc">Warm reddish grain that shows through clear glass jobs. Beautiful, similar flex to standard.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Redwood</p><p class="info-panel__option-desc">Denser and stiffer. Adds rigidity. Often chosen for heavier glass schedules or step-ups.</p></div>
-                    <div class="info-panel__option"><p class="info-panel__option-name">Triple</p><p class="info-panel__option-desc">Three stringers — adds torsional stiffness. Common on bigger boards. Stiffer, holds integrity in powerful surf.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Triple</p><p class="info-panel__option-desc">Three stringers, adds torsional stiffness. Common on bigger boards. Stiffer, holds integrity in powerful surf.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Stringerless (EPS)</p><p class="info-panel__option-desc">No stringer. Lighter, more even flex nose to tail. Used on EPS/epoxy builds. Snappier, livelier.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Parabolic</p><p class="info-panel__option-desc">Curves out toward the rails through the middle. Even flex across the width. Smoother, more connected feel.</p></div>
                   </div>
@@ -348,8 +373,8 @@
                   </div>
                 </div>
                 <div class="dim-group__options">
-                  <button type="button" class="dim-btn" data-group="foam" data-value="pu">PU — Classic</button>
-                  <button type="button" class="dim-btn" data-group="foam" data-value="eps">EPS — Light</button>
+                  <button type="button" class="dim-btn" data-group="foam" data-value="pu">PU, Classic</button>
+                  <button type="button" class="dim-btn" data-group="foam" data-value="eps">EPS, Light</button>
                   <button type="button" class="dim-btn" data-group="foam" data-value="shaper">Shaper's Call</button>
                 </div>
               </div>
@@ -361,12 +386,12 @@
                   <p class="info-panel__title">Color / Finish</p>
                   <p class="info-panel__text">Where your board becomes yours.</p>
                   <div class="info-panel__options">
-                    <div class="info-panel__option"><p class="info-panel__option-name">Clear</p><p class="info-panel__option-desc">No tint — natural foam showing through. Clean, classic, timeless. The purist's choice.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Clear</p><p class="info-panel__option-desc">No tint, natural foam showing through. Clean, classic, timeless. The purist's choice.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Resin Tint</p><p class="info-panel__option-desc">Transparent color mixed into the resin. Deep, rich, glassy. Think golden yellow, ocean blue, coral.</p></div>
-                    <div class="info-panel__option"><p class="info-panel__option-name">Opaque Color</p><p class="info-panel__option-desc">Solid color — can't see the foam. Bold, graphic statements.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Opaque Color</p><p class="info-panel__option-desc">Solid color, can't see the foam. Bold, graphic statements.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Acid Splash</p><p class="info-panel__option-desc">Wild, organic swirls. No two are the same. The kind of board that turns heads in the parking lot.</p></div>
                     <div class="info-panel__option"><p class="info-panel__option-name">Pinlines</p><p class="info-panel__option-desc">Thin lines of color along rails. A classic finishing touch.</p></div>
-                    <div class="info-panel__option"><p class="info-panel__option-name">Custom Artwork</p><p class="info-panel__option-desc">Anything you can imagine. Spray, airbrush, painted panels, logos — tell us what you're thinking.</p></div>
+                    <div class="info-panel__option"><p class="info-panel__option-name">Custom Artwork</p><p class="info-panel__option-desc">Anything you can imagine. Spray, airbrush, painted panels, logos, tell us what you're thinking.</p></div>
                   </div>
                 </div>
                 <div class="dim-group__options">
@@ -382,28 +407,37 @@
               <!-- Free text -->
               <div style="margin-top:1rem;">
                 <div class="form-group"><label for="custom-color-detail">Color Details</label><input type="text" id="custom-color-detail" placeholder="e.g., Warm amber tint, sea foam green, vintage cream..."></div>
-                <div class="form-group"><label for="custom-notes">Notes / Special Requests</label><textarea id="custom-notes" rows="3" placeholder="Artwork, logos, tail patches, spray patterns — anything you want."></textarea></div>
+                <div class="form-group"><label for="custom-notes">Notes / Special Requests</label><textarea id="custom-notes" rows="3" placeholder="Artwork, logos, tail patches, spray patterns, anything you want."></textarea></div>
               </div>
 
+              </div>
             </div>
 
             <!-- Contact -->
             <div style="margin-top:2.5rem;padding-top:2.5rem;border-top:2px solid var(--gray-200);">
-              <h3 class="t-display-md" style="margin-bottom:1.5rem;">Your Details</h3>
+              <h3 class="t-display-md" style="margin-bottom:1.5rem;">Basic Info</h3>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
                 <div class="form-group"><label for="custom-name">Name *</label><input type="text" id="custom-name" required placeholder="Your name"></div>
                 <div class="form-group"><label for="custom-email">Email *</label><input type="email" id="custom-email" required placeholder="your@email.com"></div>
               </div>
-              <div class="form-group"><label for="custom-phone">Phone (optional)</label><input type="tel" id="custom-phone" placeholder="For quicker follow-up"></div>
+              <div class="form-group"><label for="custom-basic-description">Board details *</label><textarea id="custom-basic-description" rows="6" required placeholder="Tell me what kind of board you want, what you ride now, your height/weight, the waves you surf, and anything else that matters."></textarea></div>
+
               <button type="submit" class="btn btn--primary" style="margin-top:0.5rem;">Submit Custom Order <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            </div>
+
+            <div class="custom-mode-card" style="margin-top:2rem;">
+              <p class="custom-mode-card__eyebrow">Advanced</p>
+              <h3 id="custom-mode-title" class="t-display-sm" style="margin-bottom:0.5rem;">Keep it simple by default</h3>
+              <p id="custom-mode-text" class="t-body" style="margin-bottom:1rem;">Just fill out the basic board info and your notes below. If you want to spec every detail, open the advanced toggle.</p>
+              <button type="button" id="show-advanced-btn" class="btn btn--outline">Open Advanced Toggle</button>
             </div>
           </form>
         </div>
 
         <!-- RIGHT: Info Panel -->
-        <div class="reveal reveal-delay-1 custom-sidebar" style="position:sticky;top:6rem;">
-          <div style="aspect-ratio:3/5;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:2rem;">
-            <div class="img-placeholder img-placeholder--board" style="height:100%;"><span class="img-placeholder__label">Board preview</span></div>
+        <div class="reveal reveal-delay-1 custom-sidebar custom-sidebar--raised" style="position:sticky;top:6rem;">
+          <div style="aspect-ratio:3/5;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:2rem;margin-top:-5.5rem;">
+            <div class="img-placeholder" style="height:100%;background:url('/media/blank%20custom%20photo.png') center/cover no-repeat;"></div>
           </div>
           <div style="padding:2rem;background:var(--gray-100);border-radius:var(--radius-lg);margin-bottom:1.5rem;">
             <h3 class="t-display-sm" style="margin-bottom:0.75rem;">Pricing</h3>
@@ -437,8 +471,17 @@
       <div class="contact-section">
         <div class="reveal">
           <h2 class="t-display-lg" style="margin-bottom:1.5rem;">Rather Describe It in Your Own Words?</h2>
-          <p class="t-body-lg" style="margin-bottom:1rem;">Most surfers know exactly what they want — they just don't know the technical language. That's my job, not yours.</p>
-          <p class="t-body">Or email me directly: <a href="mailto:church@churchssurfboards.com" style="color:var(--black);font-weight:800;border-bottom:2px solid var(--amber);">church@churchssurfboards.com</a></p>
+          <p class="t-body-lg" style="margin-bottom:1rem;">Most surfers know exactly what they want, they just don't know the technical language. That's my job, not yours.</p>
+          <div class="contact-panel">
+            <a class="contact-panel__item" href="tel:+16196307776">
+              <span class="contact-panel__label">Call or text Hudson</span>
+              <span class="contact-panel__value">(619) 630-7776</span>
+            </a>
+            <a class="contact-panel__item" href="mailto:churchhud@gmail.com">
+              <span class="contact-panel__label">Email Hudson</span>
+              <span class="contact-panel__value">churchhud@gmail.com</span>
+            </a>
+          </div>
         </div>
         <form data-form-handler class="reveal reveal-delay-1">
           <div class="form-group"><label for="talk-name">Name</label><input type="text" id="talk-name" placeholder="Your name"></div>
@@ -455,9 +498,36 @@
     </div>
   </section>
 
-  <footer class="footer"><div class="container"><div class="footer__inner"><p class="footer__copy">&copy; 2026 Church's Surfboards. Shaped by hand.</p><ul class="footer__links"><li><a href="./">Home</a></li><li><a href="./stock.html">Stock</a></li><li><a href="./quiz.html">Quiz</a></li><li><a href="./models.html">Models</a></li></ul></div></div></footer>
+    <section class="contact-callout">
+    <div class="container">
+      <div class="contact-callout__card">
+        <p class="t-small contact-callout__kicker">Talk to the shaper</p>
+        <h2 class="t-display-md">Call, text, or email Hudson.</h2>
+        <p class="t-body-lg">Questions about a stock board or a custom? Reach Hudson directly.</p>
+        <div class="contact-callout__actions">
+          <a class="btn btn--white" href="tel:+16196307776">Call (619) 630-7776</a>
+          <a class="btn btn--outline" href="sms:+16196307776">Text Hudson</a>
+          <a class="btn btn--outline" href="mailto:churchhud@gmail.com">Email Hudson</a>
+        </div>
+        <p class="contact-callout__email"><a href="mailto:churchhud@gmail.com">churchhud@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="container"><div class="footer__inner footer__inner--contact">
+      <div class="footer__contact">
+        <p class="footer__contact-label">Call, text, or email Hudson</p>
+        <a href="tel:+16196307776">(619) 630-7776</a>
+        <a href="mailto:churchhud@gmail.com">churchhud@gmail.com</a>
+      </div>
+<p class="footer__copy">&copy; 2026 Church's Surfboards. Shaped by hand.</p><ul class="footer__links"><li><a href="/">Home</a></li><li><a href="/stock">Stock</a></li><li><a href="/quiz">Quiz</a></li><li><a href="/models">Models</a></li></ul></div></div></footer>
   <script src="./js/main.js"></script>
   <script src="./js/cart.js"></script>
   <script src="./js/custom.js"></script>
+  <nav class="contact-dock" aria-label="Contact Hudson">
+    <a class="contact-dock__call" href="tel:+16196307776">Call</a>
+    <a href="sms:+16196307776">Text</a>
+    <a href="mailto:churchhud@gmail.com">Email</a>
+  </nav>
 </body>
 </html>
