@@ -1,6 +1,3 @@
-/stock    /stock.html    200
-/quiz     /quiz.html     200
-/custom   /custom.html   200
-/models   /models.html   200
-/checkout /checkout.html 200
+# Cloudflare Pages already serves each .html file at the extensionless URL.
+# A 200 rewrite back to the .html file becomes a 308 to itself.
 /api/send-email /.netlify/functions/send-email 200
